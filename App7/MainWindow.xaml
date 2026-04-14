@@ -1,0 +1,61 @@
+﻿<Window x:Class="App7.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Contacts" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Input Area -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="First Name:" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtFirstName" Grid.Row="0" Grid.Column="1" Margin="5"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="Last Name:" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtLastName" Grid.Row="0" Grid.Column="3" Margin="5"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Age:" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtAge" Grid.Row="1" Grid.Column="1" Margin="5"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="Email:" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtEmail" Grid.Row="1" Grid.Column="3" Margin="5"/>
+
+            <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="4" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,5,0,0">
+                <Button Content="Add Contact" Width="100" Margin="0,0,10,0" Click="BtnAdd_Click"/>
+                <Button Content="Edit Selected" Width="100" Margin="0,0,10,0" Click="BtnEdit_Click"/>
+                <Button Content="Delete Selected" Width="100" Margin="0,0,10,0" Click="BtnDelete_Click"/>
+                <Button Content="Clear Form" Width="100" Margin="0,0,10,0" Click="BtnClear_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- DataGrid Area -->
+        <DataGrid x:Name="dgContacts" Grid.Row="1" AutoGenerateColumns="True" SelectionChanged="DgContacts_SelectionChanged" IsReadOnly="True" />
+
+        <!-- LINQ Area -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+            <Button Content="Filter: Age &gt; 18" Margin="0,0,5,0" Padding="5" Click="BtnFilter_Click"/>
+            <Button Content="Sort: Last Name" Margin="0,0,5,0" Padding="5" Click="BtnSort_Click"/>
+            <Button Content="Project: Names Only" Margin="0,0,5,0" Padding="5" Click="BtnProject_Click"/>
+            <Button Content="Check: Any Age &lt; 18?" Margin="0,0,5,0" Padding="5" Click="BtnCheck_Click"/>
+            <Button Content="Avg Age" Margin="0,0,5,0" Padding="5" Click="BtnAvg_Click"/>
+            <Button Content="Reset View" Margin="0,0,0,0" Padding="5" Click="BtnReset_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
